@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | TechZone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script type="module" crossorigin src="./assets/admin-9d52rUEW.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/api-Dsup6L-r.js">
+    <link rel="stylesheet" crossorigin href="./assets/api-CIfMk3iO.css">
+  </head>
+  <body class="bg-background text-textMain min-h-screen font-sans overflow-hidden">
+    
+    <!-- Login Overlay -->
+    <div id="adminLoginScreen" class="fixed inset-0 bg-background/95 backdrop-blur z-50 flex items-center justify-center">
+      <div class="bg-surface border border-border p-10 rounded-2xl w-full max-w-md shadow-glow">
+        <div class="text-center mb-10">
+           <h2 class="text-3xl font-extrabold tracking-tight">Tech<span class="text-primary">Zone</span> <span class="text-textMuted font-medium text-lg ml-2 border-l border-border pl-2">Admin Panel</span></h2>
+        </div>
+        
+        <form id="adminLoginForm" class="space-y-6">
+          <div>
+            <label class="block text-sm font-semibold text-textMuted mb-2">Tài khoản (Email)</label>
+            <input type="email" id="loginEmail" class="w-full bg-background border border-border text-white rounded-lg p-3 outline-none focus:border-primary transition-colors" value="admin@techzone.com" required>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-textMuted mb-2">Mật khẩu</label>
+            <input type="password" id="loginPass" class="w-full bg-background border border-border text-white rounded-lg p-3 outline-none focus:border-primary transition-colors" value="admin" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-full py-4 text-lg font-bold mt-4 shadow-glow">Xác thực quyền quản trị</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="adminDashboard" class="flex h-screen" style="display: none;">
+      
+      <!-- Sidebar -->
+      <aside class="w-64 bg-surfaceSolid border-r border-border flex flex-col p-6">
+        <div class="text-2xl font-extrabold tracking-tight mb-12">Tech<span class="text-primary">Zone</span></div>
+        <nav class="flex flex-col gap-2 flex-grow">
+          <button class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/10 text-primary font-bold transition-colors">
+            <iconify-icon icon="lucide:layout-dashboard"></iconify-icon> Tổng quan
+          </button>
+          <button class="flex items-center gap-3 px-4 py-3 rounded-xl text-textMuted hover:bg-white/5 hover:text-white font-medium transition-colors">
+            <iconify-icon icon="lucide:box"></iconify-icon> Sản phẩm
+          </button>
+          <button class="flex items-center gap-3 px-4 py-3 rounded-xl text-textMuted hover:bg-white/5 hover:text-white font-medium transition-colors">
+            <iconify-icon icon="lucide:shopping-cart"></iconify-icon> Đơn hàng
+          </button>
+          <button class="flex items-center gap-3 px-4 py-3 rounded-xl text-textMuted hover:bg-white/5 hover:text-white font-medium transition-colors">
+            <iconify-icon icon="lucide:users"></iconify-icon> Khách hàng
+          </button>
+        </nav>
+        
+        <button id="btnLogout" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-danger/30 text-danger hover:bg-danger hover:text-white font-bold transition-colors mt-auto w-full">
+          <iconify-icon icon="lucide:log-out"></iconify-icon> Đăng xuất Session
+        </button>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 overflow-y-auto p-8 lg:p-12 relative">
+        <div class="flex justify-between items-end mb-12">
+           <div>
+              <h1 class="text-3xl font-black">Dashboard</h1>
+              <p class="text-textMuted mt-2">Theo dõi và quản lý tập trung toàn bộ hệ thống</p>
+           </div>
+           <button class="btn btn-primary flex gap-2" id="btnNewProduct">
+              <iconify-icon icon="lucide:plus"></iconify-icon> Thêm SP Mới
+           </button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+           <div class="bg-surface border border-border p-6 rounded-2xl flex flex-col gap-2 group hover:border-primary transition-colors">
+              <div class="flex justify-between items-start text-textMuted">
+                 <span class="font-bold uppercase text-xs tracking-wider">DOANH THU THÁNG</span>
+                 <iconify-icon icon="lucide:dollar-sign" class="text-primary text-xl"></iconify-icon>
+              </div>
+              <span class="text-3xl font-black text-white group-hover:text-primary transition-colors">$124,500</span>
+              <span class="text-xs text-success font-bold flex items-center gap-1 mt-2">
+                 <iconify-icon icon="lucide:trending-up"></iconify-icon> +14.5% vs tháng trước
+              </span>
+           </div>
+           
+           <div class="bg-surface border border-border p-6 rounded-2xl flex flex-col gap-2 group hover:border-accent transition-colors">
+              <div class="flex justify-between items-start text-textMuted">
+                 <span class="font-bold uppercase text-xs tracking-wider">HÀNG TRONG KHO</span>
+                 <iconify-icon icon="lucide:package" class="text-accent text-xl"></iconify-icon>
+              </div>
+              <span class="text-3xl font-black text-white group-hover:text-accent transition-colors" id="statProductCount">0</span>
+              <span class="text-xs text-textMuted font-semibold mt-2">Tổng mã SKU đang active</span>
+           </div>
+
+           <div class="bg-surface border border-border p-6 rounded-2xl flex flex-col gap-2 group hover:border-success transition-colors">
+              <div class="flex justify-between items-start text-textMuted">
+                 <span class="font-bold uppercase text-xs tracking-wider">CHờ GIAO HÀNG</span>
+                 <iconify-icon icon="lucide:truck" class="text-success text-xl"></iconify-icon>
+              </div>
+              <span class="text-3xl font-black text-white group-hover:text-success transition-colors">34</span>
+              <span class="text-xs text-textMuted font-semibold mt-2">Đơn mới cần xử lý</span>
+           </div>
+
+           <div class="bg-surface border border-border p-6 rounded-2xl flex flex-col gap-2 group hover:border-danger transition-colors">
+              <div class="flex justify-between items-start text-textMuted">
+                 <span class="font-bold uppercase text-xs tracking-wider">CẢNH BÁO TỒN KHO</span>
+                 <iconify-icon icon="lucide:alert-triangle" class="text-danger text-xl"></iconify-icon>
+              </div>
+              <span class="text-3xl font-black text-white group-hover:text-danger transition-colors">5</span>
+              <span class="text-xs text-danger font-semibold mt-2 flex items-center gap-1">Chỉ còn &lt; 5 chiếc</span>
+           </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="bg-surfaceSolid border border-border rounded-2xl overflow-hidden">
+           <div class="p-6 border-b border-border flex justify-between items-center bg-surface w-full">
+              <h3 class="text-xl font-bold flex items-center gap-3">
+                 <iconify-icon icon="lucide:list" class="text-primary text-2xl"></iconify-icon> Kho sản phẩm Real-time
+              </h3>
+              <!-- Search bar -->
+              <div class="relative w-64">
+                <input type="text" placeholder="Tìm tên, SKU..." class="w-full bg-background border border-border text-white text-sm rounded-lg py-2 px-10 focus:border-primary outline-none transition-colors">
+                <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-textMuted"></iconify-icon>
+              </div>
+           </div>
+
+           <table class="w-full text-left text-sm whitespace-nowrap">
+              <thead class="text-xs text-textMuted uppercase bg-black/20 font-bold tracking-wider border-b border-border">
+                <tr>
+                   <th class="px-6 py-4">Mã SKU</th>
+                   <th class="px-6 py-4 w-1/3">Tên sản phẩm</th>
+                   <th class="px-6 py-4">Hình ảnh</th>
+                   <th class="px-6 py-4 text-right">Giá bán</th>
+                   <th class="px-6 py-4 text-center">Tồn kho</th>
+                   <th class="px-6 py-4 text-center rounded-tr-lg">Tuỳ chỉnh</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductTable" class="divide-y divide-border text-textMuted">
+                 <!-- Fetch logic -->
+                 <tr><td colspan="6" class="px-6 py-10 text-center"><iconify-icon icon="lucide:loader-2" class="animate-spin text-4xl text-primary"></iconify-icon></td></tr>
+              </tbody>
+           </table>
+           
+           <div class="p-4 border-t border-border bg-surface text-center">
+              <button class="btn btn-outline py-2 px-6 text-sm border-border text-textMuted hover:text-white">Xem thêm 20 sản phẩm tiếp theo &darr;</button>
+           </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Cần import module admin.js để handle UI/logic -->
+  </body>
+</html>

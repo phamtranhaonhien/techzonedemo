@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechZone | Thế Giới Công Nghệ Đỉnh Cao</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Iconify & AOS CSS -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script type="module" crossorigin src="./assets/main-2C6ibUFB.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/api-Dsup6L-r.js">
+    <link rel="modulepreload" crossorigin href="./assets/store-BNPsV6bS.js">
+    <link rel="modulepreload" crossorigin href="./assets/main-Bwmu5L2Y.js">
+    <link rel="stylesheet" crossorigin href="./assets/api-CIfMk3iO.css">
+  </head>
+  <body class="bg-background text-textMain min-h-screen flex flex-col font-sans overflow-x-hidden">
+    <div id="header-placeholder"></div>
+
+    <main class="flex-grow">
+      <!-- Hero Section -->
+      <section class="relative h-[85vh] min-h-[600px] flex items-center justify-center text-center overflow-hidden px-4">
+        <div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,_var(--tw-colors-surfaceSolid)_0%,_var(--tw-colors-background)_100%)]"></div>
+        <div class="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(circle,_var(--tw-colors-primary)_0%,_transparent_50%)] animate-pulse" style="animation-duration: 4s;"></div>
+        
+        <div class="relative z-10 max-w-4xl" data-aos="zoom-in" data-aos-duration="1000">
+          <span class="inline-block py-1 px-3 rounded-full bg-primary/10 text-primary uppercase text-sm font-bold tracking-widest mb-6">#Thế Hệ Mới Nhất 2026</span>
+          <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tighter uppercase leading-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-primary to-accent">Đột Phá <br/>Công Nghệ Tương Lai</h1>
+          <p class="text-xl md:text-2xl text-textMuted mb-10 font-medium max-w-2xl mx-auto">Trải nghiệm phần cứng tối thượng dành cho thế hệ người dùng tiên phong. Sức mạnh vượt qua mọi giới hạn.</p>
+          <div class="flex justify-center gap-4 flex-col sm:flex-row">
+            <a href="/products.html" class="btn btn-primary text-lg !px-10 !py-4 rounded-full flex gap-2"><iconify-icon icon="lucide:rocket"></iconify-icon> Mua ngay</a>
+            <a href="#featured" class="btn btn-outline text-lg !px-10 !py-4 rounded-full flex gap-2"><iconify-icon icon="lucide:arrow-down"></iconify-icon> Khám phá</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Component Array Rendering -->
+      <section class="py-24 container mx-auto px-4 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+          <h2 class="text-3xl md:text-4xl font-extrabold inline-block relative">
+            Danh Mục Nổi Bật
+            <span class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-16 h-1 bg-primary rounded-full"></span>
+          </h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6" id="categoryGrid">
+           <!-- Skeleton (Replaced by JS) -->
+           <div class="skeleton h-48"></div><div class="skeleton h-48"></div><div class="skeleton h-48"></div><div class="skeleton h-48"></div><div class="skeleton h-48"></div>
+        </div>
+      </section>
+
+      <!-- Featured Products Wrapper -->
+      <section id="featured" class="py-24 bg-surfaceSolid/50 border-y border-border">
+        <div class="container mx-auto px-4 lg:px-8">
+          <div class="flex justify-between items-end mb-12" data-aos="fade-right">
+            <div>
+               <h2 class="text-3xl md:text-4xl font-extrabold inline-block relative mb-2">Đứng Đầu Doanh Số</h2>
+               <p class="text-textMuted text-lg">Những siêu phẩm được săn đón nhất trong tháng</p>
+            </div>
+            <a href="/products.html" class="hidden md:flex items-center gap-2 text-primary hover:text-white transition-colors font-bold uppercase tracking-wider">Xem tất cả <iconify-icon icon="lucide:arrow-right"></iconify-icon></a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="featuredGrid">
+             <div class="card skeleton h-96"></div>
+             <div class="card skeleton h-96"></div>
+             <div class="card skeleton h-96"></div>
+             <div class="card skeleton h-96"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Focus Banner -->
+      <section class="py-24 container mx-auto px-4 lg:px-8 overflow-hidden">
+        <div class="card bg-gradient-to-br from-surfaceSolid to-accent/20 border-accent/30 flex flex-col md:flex-row overflow-hidden shadow-glow-accent group" data-aos="fade-up">
+          <div class="flex-1 p-12 md:p-16 flex flex-col justify-center">
+            <span class="text-accent uppercase font-bold tracking-widest mb-4 inline-block"><iconify-icon icon="lucide:zap"></iconify-icon> QUÁI VẬT TÁI SINH</span>
+            <h3 class="text-4xl md:text-5xl font-black mb-6">CyberBook Pro 16</h3>
+            <p class="text-textMuted text-lg mb-8 leading-relaxed max-w-lg">Trang bị chip Quantum M3 Max, định nghĩa lại hoàn toàn khái niệm Workstation với đồ hoạ dò tia thời gian thực và thời lượng pin không tưởng.</p>
+            <div class="flex gap-4">
+              <a href="/product-detail.html?slug=cyberbook-pro-16" class="btn bg-accent hover:bg-[#7c3aed] text-white !py-3 !px-8 text-lg">Đọc bài đánh giá</a>
+            </div>
+          </div>
+          <div class="flex-1 relative min-h-[400px]">
+             <img src="https://images.unsplash.com/photo-1629131726692-1accd0c53ce0?auto=format&fit=crop&q=80&w=800" alt="Cyberbook" class="absolute inset-0 w-full h-full object-cover rounded-l-3xl md:rounded-l-full md:-ml-12 border-4 border-background group-hover:scale-105 transition-transform duration-1000">
+             <!-- Floating Badge -->
+             <div class="absolute bottom-10 right-10 bg-black/60 backdrop-blur border border-white/20 p-4 rounded-xl flex items-center gap-4 animate-bounce">
+                <div class="text-accent text-3xl"><iconify-icon icon="lucide:cpu"></iconify-icon></div>
+                <div>
+                   <p class="text-xs text-textMuted uppercase font-bold">128-Core GPU</p>
+                   <p class="font-bold text-white">Quantum Gen 3</p>
+                </div>
+             </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <div id="cart-drawer-placeholder"></div>
+    
+    <!-- AOS Init Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ once: true, offset: 50 });
+    </script>
+  </body>
+</html>

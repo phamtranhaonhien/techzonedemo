@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sản Phẩm Yêu Thích | TechZone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script type="module" crossorigin src="./assets/wishlist-CFdZ91nL.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/api-Dsup6L-r.js">
+    <link rel="modulepreload" crossorigin href="./assets/store-BNPsV6bS.js">
+    <link rel="modulepreload" crossorigin href="./assets/main-Bwmu5L2Y.js">
+    <link rel="stylesheet" crossorigin href="./assets/api-CIfMk3iO.css">
+  </head>
+  <body class="bg-background text-textMain min-h-screen flex flex-col font-sans overflow-x-hidden">
+    <div id="header-placeholder"></div>
+
+    <main class="container mx-auto px-4 lg:px-8 py-16 flex-grow">
+      <div class="flex items-center gap-4 mb-10 border-b border-border pb-6">
+        <div class="w-16 h-16 bg-danger/20 text-danger rounded-full flex items-center justify-center text-3xl"><iconify-icon icon="lucide:heart"></iconify-icon></div>
+        <div>
+          <h1 class="text-3xl font-black">Sản phẩm Yêu thích</h1>
+          <p class="text-textMuted">Lưu lại những cỗ máy trong mơ của bạn</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="wishlistGrid">
+         <!-- Rendered by JS -->
+      </div>
+      
+      <!-- Empty state container that will be shown if wishlist is empty -->
+      <div id="wishlistEmpty" class="hidden flex-col items-center justify-center py-20 text-center">
+        <iconify-icon icon="lucide:heart-crack" class="text-6xl text-textMuted mb-6"></iconify-icon>
+        <h2 class="text-2xl font-bold mb-4">Danh sách trống</h2>
+        <p class="text-textMuted mb-8 max-w-md">Bạn chưa thêm sản phẩm nào vào danh sách yêu thích. Khám phá ngay hàng trăm siêu phẩm tại cửa hàng.</p>
+        <a href="/products.html" class="btn btn-primary px-8">&larr; Quay lại mua sắm</a>
+      </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <div id="cart-drawer-placeholder"></div>
+
+  </body>
+</html>

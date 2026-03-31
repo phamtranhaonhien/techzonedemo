@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh Toán An Toàn | TechZone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script type="module" crossorigin src="./assets/checkout-BdrRZ9Ee.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/api-Dsup6L-r.js">
+    <link rel="modulepreload" crossorigin href="./assets/store-BNPsV6bS.js">
+    <link rel="stylesheet" crossorigin href="./assets/api-CIfMk3iO.css">
+  </head>
+  <body class="bg-background text-textMain min-h-screen flex flex-col font-sans overflow-x-hidden">
+    <!-- Simplified minimal header for checkout -->
+    <header class="bg-surfaceSolid border-b border-border py-4">
+      <div class="container mx-auto px-4 lg:px-8 flex justify-between items-center">
+        <a href="/" class="text-2xl font-extrabold tracking-tight">Tech<span class="text-primary">Zone</span></a>
+        <div class="flex items-center gap-2 text-textMuted font-medium"><iconify-icon icon="lucide:lock" class="text-success"></iconify-icon> Thanh toán bảo mật</div>
+      </div>
+    </header>
+
+    <main class="container mx-auto px-4 lg:px-8 py-12 flex-grow">
+      <!-- Checkout Layout -->
+      <div id="checkoutContent" class="grid grid-cols-1 lg:grid-cols-2 gap-12" data-aos="fade-in">
+        
+        <!-- Left: Form -->
+        <div>
+          <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+             <span class="w-8 h-8 rounded-full bg-primary text-background flex items-center justify-center text-sm">1</span> 
+             Thông tin giao hàng
+          </h2>
+          <form id="checkoutForm" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-textMuted mb-2">Họ và tên *</label>
+                <input type="text" id="custName" class="w-full bg-surface border border-border text-white rounded-lg p-3 outline-none focus:border-primary transition-colors" required placeholder="Nhập họ và tên">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-textMuted mb-2">Số điện thoại *</label>
+                <input type="tel" id="custPhone" class="w-full bg-surface border border-border text-white rounded-lg p-3 outline-none focus:border-primary transition-colors" required placeholder="09xx xxx xxx">
+              </div>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-semibold text-textMuted mb-2">Email</label>
+              <input type="email" id="custEmail" class="w-full bg-surface border border-border text-white rounded-lg p-3 outline-none focus:border-primary transition-colors" placeholder="email@domain.com">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-semibold text-textMuted mb-2">Địa chỉ nhận hàng *</label>
+              <input type="text" id="custAddress" class="w-full bg-surface border border-border text-white rounded-lg p-3 outline-none focus:border-primary transition-colors" required placeholder="Số nhà, Tên đường, Phường/Xã, Quận/Huyện, Tỉnh/TP">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-textMuted mb-2">Ghi chú (tuỳ chọn)</label>
+              <textarea id="custNote" rows="3" class="w-full bg-surface border border-border text-white rounded-lg p-3 outline-none focus:border-primary transition-colors" placeholder="Yêu cầu giao giờ hành chính..."></textarea>
+            </div>
+
+            <h2 class="text-2xl font-bold mt-12 mb-6 flex items-center gap-3">
+               <span class="w-8 h-8 rounded-full bg-primary text-background flex items-center justify-center text-sm">2</span> 
+               Phương thức thanh toán
+            </h2>
+            <div class="space-y-4">
+              <label class="flex items-center gap-4 p-4 border border-border rounded-xl cursor-pointer hover:border-primary transition-colors bg-surfaceSolid/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                <input type="radio" name="paymentMethod" value="cod" checked class="w-5 h-5 accent-primary"> 
+                <div class="flex flex-col">
+                   <span class="font-bold text-white leading-tight">Thanh toán khi nhận hàng (COD)</span>
+                   <span class="text-sm text-textMuted">Thanh toán bằng tiền mặt khi kiện hàng được giao tới nhà bạn.</span>
+                </div>
+              </label>
+              <label class="flex items-center gap-4 p-4 border border-border rounded-xl cursor-pointer hover:border-primary transition-colors bg-surfaceSolid/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                <input type="radio" name="paymentMethod" value="transfer" class="w-5 h-5 accent-primary"> 
+                <div class="flex flex-col">
+                   <span class="font-bold text-white leading-tight">Chuyển khoản ngân hàng (Quét mã)</span>
+                   <span class="text-sm text-textMuted">Hệ thống sẽ tạo QR thanh toán tại bước tiếp theo.</span>
+                </div>
+              </label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary w-full shadow-glow py-4 text-xl mt-8" id="btnPlaceOrder">
+               XÁC NHẬN ĐẶT HÀNG
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Summary Sidebar -->
+        <div class="relative">
+           <div class="sticky top-8 bg-surfaceSolid border border-border rounded-2xl p-6 lg:p-10 shadow-lg">
+             <h3 class="text-xl font-bold mb-6 pb-4 border-b border-border flex justify-between">
+                Tóm tắt đơn hàng <a href="/products.html" class="text-sm text-primary font-normal hover:underline">Sửa</a>
+             </h3>
+             <div id="checkoutItemsList" class="space-y-4 mb-6 max-h-[300px] overflow-y-auto pr-2">
+               <!-- JS renders items here -->
+               <div class="flex items-center gap-4 animate-pulse">
+                  <div class="w-16 h-16 bg-white/5 rounded-lg"></div>
+                  <div class="flex-grow space-y-2"><div class="h-4 bg-white/10 rounded w-full"></div><div class="h-4 bg-white/10 rounded w-1/2"></div></div>
+               </div>
+             </div>
+             
+             <!-- Discount Code Dummy -->
+             <div class="flex gap-2 mb-8">
+                <input type="text" placeholder="Mã giảm giá" class="flex-grow bg-background border border-border rounded-lg px-4 outline-none focus:border-primary text-sm">
+                <button class="btn btn-outline py-2 border-border text-white hover:text-white" onclick="alert('Mã không hợp lệ')">Áp dụng</button>
+             </div>
+
+             <div class="space-y-4 border-t border-border pt-6">
+               <div class="flex justify-between text-textMuted">
+                 <span>Tạm tính:</span>
+                 <span id="subtotalDisplay" class="font-medium text-white">$0.00</span>
+               </div>
+               <div class="flex justify-between text-textMuted">
+                 <span>Phí giao hàng:</span>
+                 <span class="text-success font-bold">Miễn phí toàn quốc</span>
+               </div>
+               <div class="flex justify-between items-end mt-4 pt-4 border-t border-white/5">
+                 <span class="text-xl text-white font-medium">Tổng thanh toán:</span>
+                 <span id="totalDisplay" class="text-3xl font-black text-primary">$0.00</span>
+               </div>
+             </div>
+           </div>
+        </div>
+
+      </div>
+
+      <!-- Success Screen -->
+      <div id="successScreen" class="hidden flex-col items-center justify-center py-20 bg-surface rounded-2xl border border-border mx-auto max-w-2xl text-center" data-aos="zoom-in">
+        <div class="w-24 h-24 bg-success/20 text-success rounded-full flex items-center justify-center text-5xl mb-8">
+           <iconify-icon icon="lucide:check"></iconify-icon>
+        </div>
+        <h2 class="text-4xl font-extrabold mb-4">Hoàn Tất Đặt Hàng!</h2>
+        <p class="text-textMuted text-lg mb-8">Tuyệt vời! Đơn đặt hàng của bạn đã được hệ thống ghi nhận. Mã vận đơn Tra cứu:</p>
+        <div class="bg-surfaceSolid border border-border px-8 py-4 rounded-xl text-2xl font-mono font-bold tracking-widest text-primary mb-12 shadow-inner" id="orderIdDisplay">
+           ---
+        </div>
+        <div class="flex gap-4">
+           <a href="/" class="btn btn-outline border-white text-white">Về Trang chủ</a>
+           <a href="/profile.html" class="btn btn-primary">Xem Đơn Hàng</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="bg-black/40 py-4 text-center text-textMuted text-sm mt-auto">
+      <p>&copy; 2026 TechZone Checkout Secure Gateway.</p>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true });</script>
+  </body>
+</html>

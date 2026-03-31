@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sản Phẩm | TechZone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script type="module" crossorigin src="./assets/products-mLTyZ0fc.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/api-Dsup6L-r.js">
+    <link rel="modulepreload" crossorigin href="./assets/store-BNPsV6bS.js">
+    <link rel="modulepreload" crossorigin href="./assets/main-Bwmu5L2Y.js">
+    <link rel="stylesheet" crossorigin href="./assets/api-CIfMk3iO.css">
+  </head>
+  <body class="bg-background text-textMain min-h-screen flex flex-col font-sans overflow-x-hidden">
+    <div id="header-placeholder"></div>
+
+    <!-- Header Banner -->
+    <section class="bg-surfaceSolid border-b border-border py-20 text-center relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-colors-primary)_0%,_transparent_30%)] opacity-20 pointer-events-none"></div>
+      <div class="container mx-auto px-4 relative z-10" data-aos="fade-down" data-aos-duration="800">
+        <h1 class="text-4xl md:text-5xl font-black mb-4 uppercase tracking-tight">Cửa Hàng Công Nghệ</h1>
+        <p class="text-textMuted text-lg max-w-2xl mx-auto">Tất cả những tinh hoa công nghệ bạn cần, hội tụ tại một nơi với mức giá tốt nhất.</p>
+      </div>
+    </section>
+
+    <main class="container mx-auto px-4 lg:px-8 py-16 flex-grow">
+      <div class="flex flex-col md:flex-row gap-8">
+        
+        <!-- Sidebar Filter -->
+        <aside class="w-full md:w-64 flex-shrink-0" data-aos="fade-right">
+          <div class="bg-surface backdrop-blur border border-border rounded-xl p-6 sticky top-28">
+            <h3 class="text-lg font-bold mb-6 flex items-center gap-2 border-b border-border pb-4">
+              <iconify-icon icon="lucide:filter"></iconify-icon> BỘ LỌC
+            </h3>
+            
+            <div class="mb-8">
+              <h4 class="font-semibold text-textMuted uppercase text-sm mb-4">Danh mục</h4>
+              <div class="flex flex-col gap-3" id="categoryFilterList">
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="category" value="all" checked class="accent-primary w-4 h-4">
+                  <span class="text-white group-hover:text-primary transition-colors">Tất cả sản phẩm</span>
+                </label>
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+            
+            <div>
+              <button class="btn btn-outline w-full !py-2 justify-center gap-2 text-sm" onclick="window.location.reload()">
+                <iconify-icon icon="lucide:rotate-ccw"></iconify-icon> Xóa bộ lọc
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Product Area -->
+        <div class="flex-grow" data-aos="fade-up">
+          <div class="flex flex-col sm:flex-row justify-between items-center bg-surfaceSolid border border-border rounded-xl p-4 mb-8">
+            <div id="totalResults" class="text-textMuted font-medium mb-4 sm:mb-0">
+               Đang tải dữ liệu...
+            </div>
+            <div class="flex items-center gap-3">
+              <label class="text-sm font-semibold text-white">Sắp xếp:</label>
+              <select id="sortSelect" class="bg-background border border-border text-white text-sm rounded-lg focus:ring-primary focus:border-primary block p-2.5 outline-none cursor-pointer">
+                <option value="">Trang chủ đề xuất</option>
+                <option value="newest">Ngày ra mắt (Mới nhất)</option>
+                <option value="price_asc">Giá (Thấp đến Cao)</option>
+                <option value="price_desc">Giá (Cao xuống Thấp)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="productGrid">
+             <!-- Skeletons -->
+             <div class="skeleton h-[420px]"></div>
+             <div class="skeleton h-[420px]"></div>
+             <div class="skeleton h-[420px]"></div>
+             <div class="skeleton h-[420px]"></div>
+          </div>
+          
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <div id="cart-drawer-placeholder"></div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true, offset: 50 });</script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>So Sánh Sản Phẩm | TechZone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script type="module" crossorigin src="./assets/compare-r0ocz-03.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/api-Dsup6L-r.js">
+    <link rel="modulepreload" crossorigin href="./assets/store-BNPsV6bS.js">
+    <link rel="modulepreload" crossorigin href="./assets/main-Bwmu5L2Y.js">
+    <link rel="stylesheet" crossorigin href="./assets/api-CIfMk3iO.css">
+  </head>
+  <body class="bg-background text-textMain min-h-screen flex flex-col font-sans overflow-x-hidden">
+    <div id="header-placeholder"></div>
+
+    <main class="container mx-auto px-4 lg:px-8 py-16 flex-grow">
+      <div class="flex items-center gap-4 mb-10 border-b border-border pb-6">
+        <div class="w-16 h-16 bg-primary/20 text-primary rounded-full flex items-center justify-center text-3xl"><iconify-icon icon="lucide:git-compare"></iconify-icon></div>
+        <div>
+          <h1 class="text-3xl font-black">So Sánh Sản Phẩm</h1>
+          <p class="text-textMuted">Tối đa 3 thiết bị để tìm ra lựa chọn hoàn hảo nhất</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto pb-8" id="compareDataContainer" style="display: none;">
+         <table class="w-full border-collapse min-w-[800px]">
+            <thead id="compareThead">
+               <!-- Product basic info row -->
+            </thead>
+            <tbody id="compareTbody">
+               <!-- Specs rows -->
+            </tbody>
+         </table>
+      </div>
+      
+      <!-- Empty state -->
+      <div id="compareEmpty" class="hidden flex-col items-center justify-center py-20 text-center">
+        <iconify-icon icon="lucide:scale" class="text-6xl text-textMuted mb-6"></iconify-icon>
+        <h2 class="text-2xl font-bold mb-4">Chưa có sản phẩm so sánh</h2>
+        <p class="text-textMuted mb-8 max-w-md">Hãy lướt qua cửa hàng và bấm biểu tượng So sánh trên bất kỳ sản phẩm nào để đánh giá cấu hình.</p>
+        <a href="/products.html" class="btn btn-primary px-8">&larr; Đến Cửa hàng</a>
+      </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <div id="cart-drawer-placeholder"></div>
+
+  </body>
+</html>
