@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FORME — Modern Luxury & Editorial Fashion</title>
+  <meta name="description" content="FORME — Thương hiệu thời trang cao cấp với phong cách tối giản, tinh tế và đương đại. Khám phá những thiết kế may đo tỉ mỉ và sang trọng.">
+  
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Lenis Smooth Scroll -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+
+  <!-- GSAP & Lenis Smooth Scroll (Defer non-critical Three.js removed) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="site-body">
+  <!-- Subtle Page Transition Dimmer -->
+  <div id="page-transition" class="page-transition-overlay"></div>
+
+  <!-- Ambient GPU-Composited Glow -->
+  <div id="ambient-glow" class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- High-End Minimalist Loader -->
+  <div id="page-loader" class="page-loader">
+    <div class="loader-content">
+      <div class="loader-brand-wrapper">
+        <h1 class="loader-logo">FORME</h1>
+        <span class="loader-sub">PARIS • MILANO • TOKYO</span>
+      </div>
+      <p class="loader-tagline">HAUTE COUTURE & ARCHITECTURAL MINIMALISM</p>
+      <div class="loader-progress">
+        <div class="loader-bar"></div>
+      </div>
+      <div class="loader-counter"><span id="loader-perc">00</span> <span class="counter-total">/ 100</span></div>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header id="main-header" class="site-header">
+    <div class="header-container">
+      <!-- Mobile Hamburger Toggle -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Mở menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <!-- Main Navigation Menu -->
+      <nav class="main-nav" id="main-nav">
+        <div class="mobile-nav-header">
+          <span class="mobile-logo">FORME</span>
+          <button class="nav-close" id="nav-close" aria-label="Đóng menu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <ul class="nav-list" id="nav-list">
+          <li class="nav-item"><a href="#home" class="nav-link active transition-trigger" data-transition="home">Trang Chủ</a></li>
+          <li class="nav-item"><a href="#products" class="nav-link filter-nav-btn transition-trigger" data-filter="all" data-transition="products">Sản Phẩm</a></li>
+          <li class="nav-item"><a href="#products" class="nav-link filter-nav-btn transition-trigger" data-filter="men" data-transition="products">Nam</a></li>
+          <li class="nav-item"><a href="#products" class="nav-link filter-nav-btn transition-trigger" data-filter="women" data-transition="products">Nữ</a></li>
+          <li class="nav-item"><a href="#collection" class="nav-link transition-trigger" data-transition="collection">Bộ Sưu Tập</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link transition-trigger" data-transition="about">Về FORME</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link transition-trigger" data-transition="contact">Liên Hệ</a></li>
+          <!-- Smooth Sliding Active Underline Indicator -->
+          <li class="nav-indicator" id="nav-indicator"></li>
+        </ul>
+        <div class="mobile-nav-footer">
+          <p>Dịch vụ khách hàng: 1900 8888</p>
+          <div class="mobile-socials">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Brand Logo -->
+      <div class="brand-logo magnetic-target">
+        <a href="#home" data-cursor-text="FORME">FORME</a>
+      </div>
+
+      <!-- Header Action Utilities -->
+      <div class="header-actions">
+        <!-- Search Trigger Button -->
+        <button class="action-btn magnetic-btn" id="search-trigger" aria-label="Tìm kiếm sản phẩm" data-cursor-hover>
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <!-- Wishlist Button -->
+        <button class="action-btn magnetic-btn" id="wishlist-trigger" aria-label="Danh sách yêu thích" data-cursor-hover>
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge" id="wishlist-count">0</span>
+        </button>
+
+        <!-- User Account Button (Mockup) -->
+        <button class="action-btn magnetic-btn" id="account-trigger" aria-label="Tài khoản khách hàng" data-cursor-hover>
+          <i class="fa-regular fa-user"></i>
+        </button>
+
+        <!-- Cart Trigger Button -->
+        <button class="action-btn cart-btn magnetic-btn" id="cart-trigger" aria-label="Giỏ hàng" data-cursor-text="BAG">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Modal Overlay -->
+  <div class="search-modal" id="search-modal" aria-hidden="true">
+    <div class="search-backdrop" id="search-backdrop"></div>
+    <div class="search-container">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="search-input" placeholder="Tìm theo tên sản phẩm, chất liệu, mã..." autocomplete="off">
+        <button class="search-close" id="search-close" aria-label="Đóng tìm kiếm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="search-quick-tags">
+        <span>Gợi ý:</span>
+        <button class="quick-tag" data-tag="Blazer">Blazer</button>
+        <button class="quick-tag" data-tag="Silk">Lụa Tơ Tằm</button>
+        <button class="quick-tag" data-tag="Wool">Len Cashmere</button>
+        <button class="quick-tag" data-tag="Linen">Linen</button>
+        <button class="quick-tag" data-tag="Trench">Áo Trench</button>
+      </div>
+      <div class="search-live-results" id="search-live-results">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO SECTION (Editorial Cinematic Runway - Cuts & Prague Inspired) -->
+    <section id="home" class="hero-section">
+      <!-- Dynamic Editorial Slide Backgrounds -->
+      <div class="hero-bg-slider" id="hero-bg-slider">
+        <div class="hero-slide active" data-slide="0">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop" 
+               alt="FORME Editorial Runway" class="hero-img">
+          <div class="hero-slide-tint"></div>
+        </div>
+        <div class="hero-slide" data-slide="1">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1920&auto=format&fit=crop" 
+               alt="FORME Capsule Look" class="hero-img">
+          <div class="hero-slide-tint"></div>
+        </div>
+        <div class="hero-slide" data-slide="2">
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1920&auto=format&fit=crop" 
+               alt="FORME Monolith Architecture" class="hero-img">
+          <div class="hero-slide-tint"></div>
+        </div>
+      </div>
+
+      <!-- Hero Interactive Real Product Showcase (Replaces old Capsule card seamlessly) -->
+      <div class="hero-showcase-panel reveal-text" id="hero-product-showcase">
+        <!-- Hero showcase content removed per request -->
+      </div>
+
+      <!-- Main Headline Content -->
+      <div class="hero-content">
+        <div class="hero-subheading reveal-text" data-cursor-hover>
+          <span class="pulse-point"></span>
+          <span class="line"></span>
+          <span>AUTUMN / WINTER 2026 • BESPOKE EDITORIAL</span>
+        </div>
+        <h1 class="hero-title reveal-text">
+          <span class="hero-title-line split-text">DEFINE YOUR</span>
+          <span class="hero-title-line italic-font split-text">STYLE.</span>
+        </h1>
+        <p class="hero-description reveal-text">
+          Discover the art of everyday elegance. Sự tinh tế trong từng đường cắt rập, sự xa xỉ kín đáo của chất liệu tự nhiên nguyên bản. FORME kết nối nghệ thuật may đo thủ công tinh xảo với nhịp đập của thời trang đương đại.
+        </p>
+        <div class="hero-cta reveal-text">
+          <a href="#products" class="btn btn-primary magnetic-btn transition-trigger" data-transition="products" data-cursor-text="SHOP">
+            <span>EXPLORE COLLECTION</span>
+            <i class="fa-solid fa-arrow-right-long"></i>
+          </a>
+          <a href="#collection" class="btn btn-outline magnetic-btn transition-trigger" data-transition="collection" data-cursor-text="VIEW">
+            <span>LOOKBOOK FILM</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Editorial Slide Nav Switchers (Cuts / Prague style) -->
+      <div class="hero-slider-nav">
+        <button class="slide-nav-btn active" data-index="0">
+          <span class="nav-num">01</span>
+          <span class="nav-bar"><span class="nav-fill"></span></span>
+          <span class="nav-name">SILK RUNWAY</span>
+        </button>
+        <button class="slide-nav-btn" data-index="1">
+          <span class="nav-num">02</span>
+          <span class="nav-bar"><span class="nav-fill"></span></span>
+          <span class="nav-name">MONOLITH SUIT</span>
+        </button>
+        <button class="slide-nav-btn" data-index="2">
+          <span class="nav-num">03</span>
+          <span class="nav-bar"><span class="nav-fill"></span></span>
+          <span class="nav-name">ATELIER TRENCH</span>
+        </button>
+      </div>
+
+      <!-- Hero Bottom Stats & Scroll (Polpharma style) -->
+      <div class="hero-stats-bar">
+        <div class="stat-pill">
+          <span class="stat-icon"><i class="fa-solid fa-feather"></i></span>
+          <div class="stat-text">
+            <strong>100% ORGANIC</strong>
+            <small>Natural Fibres Only</small>
+          </div>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-icon"><i class="fa-solid fa-certificate"></i></span>
+          <div class="stat-text">
+            <strong>BESPOKE FIT</strong>
+            <small>Precision Italian Cut</small>
+          </div>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-icon"><i class="fa-solid fa-shield-halved"></i></span>
+          <div class="stat-text">
+            <strong>LIFETIME ATELIER</strong>
+            <small>Craftsmanship Warranty</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS CATALOG SECTION -->
+    <section id="products" class="products-section section-padding">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">CATALOGUE</span>
+          <h2 class="section-title">CHỌN LỌC THIẾT KẾ ĐẶC QUYỀN</h2>
+          <p class="section-subtitle">Sự kết tinh giữa tư duy tạo khối kiến trúc và kỹ thuật may đo bespoke thủ công đẳng cấp.</p>
+        </div>
+
+        <!-- Filter & Sorting Controls Toolbar -->
+        <div class="catalog-toolbar reveal-on-scroll">
+          <!-- Category Tabs -->
+          <div class="category-filters" id="category-filters">
+            <button class="cat-btn active" data-category="all">Tất Cả (<span id="count-all">0</span>)</button>
+            <button class="cat-btn" data-category="men">Nam</button>
+            <button class="cat-btn" data-category="women">Nữ</button>
+            <button class="cat-btn" data-category="tops">Áo</button>
+            <button class="cat-btn" data-category="pants">Quần</button>
+            <button class="cat-btn" data-category="dresses">Váy</button>
+            <button class="cat-btn" data-category="outerwear">Áo Khoác</button>
+            <button class="cat-btn" data-category="accessories">Phụ Kiện</button>
+          </div>
+
+          <!-- Secondary Controls: Price Filter & Sort Selection -->
+          <div class="toolbar-actions">
+            <!-- Price Range Filter Dropdown -->
+            <div class="dropdown-wrapper">
+              <label for="price-filter" class="filter-label"><i class="fa-solid fa-sliders"></i> Mức giá:</label>
+              <select id="price-filter" class="custom-select">
+                <option value="all">Mọi mức giá</option>
+                <option value="under-1500">Dưới 1.500.000₫</option>
+                <option value="1500-3000">1.500.000₫ - 3.000.000₫</option>
+                <option value="over-3000">Trên 3.000.000₫</option>
+              </select>
+            </div>
+
+            <!-- Sorting Select -->
+            <div class="dropdown-wrapper">
+              <label for="sort-select" class="filter-label"><i class="fa-solid fa-arrow-down-wide-short"></i> Sắp xếp:</label>
+              <select id="sort-select" class="custom-select">
+                <option value="default">Nổi bật nhất</option>
+                <option value="price-asc">Giá: Thấp đến Cao</option>
+                <option value="price-desc">Giá: Cao đến Thấp</option>
+                <option value="name-asc">Tên: A - Z</option>
+                <option value="newest">Sản phẩm mới</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Filter Summary Bar -->
+        <div class="filter-feedback" id="filter-feedback">
+          <span id="results-count-text">Hiển thị 16 sản phẩm</span>
+          <button id="reset-filter-btn" class="reset-filter-btn">Xóa bộ lọc <i class="fa-solid fa-rotate-left"></i></button>
+        </div>
+
+        <!-- Product Grid (16+ Items) -->
+        <div class="products-grid" id="products-grid">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+
+        <!-- Empty Results State -->
+        <div class="empty-state hidden" id="empty-state">
+          <div class="empty-icon"><i class="fa-solid fa-box-open"></i></div>
+          <h3>Không tìm thấy sản phẩm phù hợp</h3>
+          <p>Vui lòng thử tìm kiếm với từ khóa khác hoặc thiết lập lại bộ lọc giá và danh mục.</p>
+          <button class="btn btn-outline" id="empty-reset-btn">Xem tất cả sản phẩm</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED COLLECTION (EDITORIAL SHOWCASE) -->
+    <section id="collection" class="collection-section section-padding">
+      <div class="container">
+        <div class="collection-grid">
+          <div class="collection-image-wrapper reveal-on-scroll">
+            <div class="editorial-img-box">
+              <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1620&auto=format&fit=crop" 
+                   alt="FORME The Monolith Edit" class="editorial-img">
+              <span class="image-credit">CAMPAIGN S/S 2026 • PARIS</span>
+            </div>
+            <div class="floating-badge">
+              <span class="badge-year">NEW</span>
+              <span class="badge-text">LIMITED RELEASE</span>
+            </div>
+          </div>
+
+          <div class="collection-info reveal-on-scroll">
+            <span class="section-tag">CAPSULE CAPSULE 01</span>
+            <h2 class="collection-title">THE MONOLITH & SILK SERIES</h2>
+            <p class="collection-desc">
+              Lấy cảm hứng từ những khối kiến trúc Brutalist tối giản và tinh thần tự do của người phụ nữ hiện đại. 
+              Mỗi sản phẩm trong bộ sưu tập Capsule 01 là một sự thách thức với thời gian: sử dụng 100% lụa tơ tằm thượng hạng và len dệt nguyên chất Ý, mang lại sự êm ái tuyệt đối trên làn da.
+            </p>
+            <div class="collection-specs">
+              <div class="spec-item">
+                <span class="spec-number">100%</span>
+                <span class="spec-label">Sợi tự nhiên cao cấp</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-number">36h</span>
+                <span class="spec-label">May thủ công mỗi chiếc</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-number">Zero</span>
+                <span class="spec-label">Hóa chất độc hại</span>
+              </div>
+            </div>
+            <div class="collection-actions">
+              <a href="#products" class="btn btn-primary" data-filter="outerwear">
+                <span>KHÁM PHÁ BỘ SƯU TẬP</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND STORY / ABOUT SECTION -->
+    <section id="about" class="about-section section-padding">
+      <div class="container">
+        <div class="about-container reveal-on-scroll">
+          <div class="about-content">
+            <span class="section-tag">OUR PHILOSOPHY</span>
+            <h2 class="about-title">TRIẾT LÝ SÁNG TẠO TẠI FORME</h2>
+            <div class="about-text">
+              <p>
+                <strong>FORME</strong> được thành lập từ khát khao định nghĩa lại vẻ đẹp của sự giản đơn. Chúng tôi tin rằng trang phục không chỉ đơn thuần là vải vóc bao bọc bên ngoài, mà là một tác phẩm điêu khắc di động tôn vinh phong thái và bản lĩnh của người mặc.
+              </p>
+              <p>
+                Từ bỏ những chi tiết rườm rà ngắn hạn theo trào lưu “Fast Fashion”, FORME kiên định theo đuổi ngôn ngữ thiết kế tối giản vượt thời gian (Timeless Minimalism). Mỗi phom dáng đều được tính toán tỉ mỉ theo nhân trắc học, giúp người mặc luôn cảm thấy thanh lịch, tự tin và trọn vẹn nhất trong từng khoảnh khắc đời sống.
+              </p>
+            </div>
+            
+            <div class="values-grid">
+              <div class="value-card">
+                <div class="value-icon"><i class="fa-solid fa-gem"></i></div>
+                <h4>Tinh Hoa May Đo</h4>
+                <p>Kỹ thuật cắt rập chuẩn xác đến từng milimet tôn vinh đường nét cơ thể tự nhiên.</p>
+              </div>
+              <div class="value-card">
+                <div class="value-icon"><i class="fa-solid fa-leaf"></i></div>
+                <h4>Trách Nhiệm Môi Trường</h4>
+                <p>Ưu tiên nguyên liệu organic tái sinh, thân thiện và giảm thiểu tối đa khí thải carbon.</p>
+              </div>
+              <div class="value-card">
+                <div class="value-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                <h4>Độc Bản & Cá Tính</h4>
+                <p>Số lượng sản xuất giới hạn tạo nên dấu ấn độc bản cho chủ nhân sở hữu.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="about-media">
+            <div class="media-stack">
+              <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1471&auto=format&fit=crop" 
+                   alt="Atelier Crafting" class="stack-img main-stack-img">
+              <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=1470&auto=format&fit=crop" 
+                   alt="Fabric Detail" class="stack-img sub-stack-img">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER SUBSCRIPTION -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-card reveal-on-scroll">
+          <div class="newsletter-text">
+            <span class="section-tag">THE PRIVATE CLUB</span>
+            <h2>GIA NHẬP CỘNG ĐỒNG FORME</h2>
+            <p>Đăng ký để nhận thông tin phát hành Private Sale, bản tin thời trang độc quyền và ưu đãi 10% cho đơn hàng đầu tiên.</p>
+          </div>
+          <form id="newsletter-form" class="newsletter-form" novalidate>
+            <div class="input-group">
+              <input type="email" id="newsletter-email" placeholder="Nhập địa chỉ email của bạn..." required>
+              <button type="submit" class="btn btn-primary">
+                <span>SUBSCRIBE</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+            <p class="form-feedback" id="newsletter-feedback"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- QUICK VIEW / PRODUCT DETAILS MODAL -->
+  <div class="modal" id="product-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog modal-product">
+      <button class="modal-close" id="modal-close" aria-label="Đóng cửa sổ">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-body" id="modal-product-content">
+        <!-- Injected via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPING CART SLIDEOUT DRAWER -->
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <div class="cart-panel">
+      <!-- Drawer Header -->
+      <div class="cart-header">
+        <div class="cart-title">
+          <h3>GIỎ HÀNG CỦA BẠN</h3>
+          <span class="cart-items-count">(<span id="drawer-total-count">0</span> sản phẩm)</span>
+        </div>
+        <button class="cart-close" id="cart-close" aria-label="Đóng giỏ hàng">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress Indicator -->
+      <div class="shipping-progress-box">
+        <div class="shipping-text" id="shipping-text">
+          Thêm <strong id="shipping-remaining">1.500.000₫</strong> để được <strong>MIỄN PHÍ GIAO HÀNG</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="shipping-progress-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Cart Item List -->
+      <div class="cart-items" id="cart-items-container">
+        <!-- Injected dynamically via script.js -->
+      </div>
+
+      <!-- Empty Cart Fallback -->
+      <div class="cart-empty-state" id="cart-empty-state">
+        <div class="empty-cart-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+        <h4>Giỏ hàng của bạn đang trống</h4>
+        <p>Hãy khám phá các thiết kế mới nhất của FORME để bắt đầu tạo phong cách riêng cho bạn.</p>
+        <button class="btn btn-outline close-cart-btn">TIẾP TỤC MUA SẮM</button>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="cart-footer" id="cart-footer">
+        <div class="cart-summary-line">
+          <span>Tạm tính</span>
+          <span class="summary-val" id="cart-subtotal">0₫</span>
+        </div>
+        <div class="cart-summary-line">
+          <span>Phí vận chuyển</span>
+          <span class="summary-val" id="cart-shipping-fee">Miễn phí</span>
+        </div>
+        <div class="cart-summary-line total-line">
+          <span>TỔNG CỘNG</span>
+          <span class="summary-val total-price" id="cart-total-price">0₫</span>
+        </div>
+        <div class="cart-actions">
+          <button class="btn btn-primary btn-block" id="proceed-checkout-btn">
+            <span>TIẾN HÀNH ĐẶT HÀNG</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <button class="btn-clear-cart" id="clear-cart-btn">Xóa tất cả sản phẩm</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL OVERLAY -->
+  <div class="modal" id="checkout-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="checkout-backdrop"></div>
+    <div class="modal-dialog modal-checkout">
+      <button class="modal-close" id="checkout-close" aria-label="Đóng thanh toán">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="checkout-wrapper">
+        <div class="checkout-left">
+          <div class="checkout-header">
+            <span class="section-tag">FORME ORDER CHECKOUT</span>
+            <h3>THÔNG TIN ĐẶT HÀNG</h3>
+            <p>Vui lòng điền thông tin người nhận để hoàn tất đơn hàng.</p>
+          </div>
+
+          <form id="checkout-form" class="checkout-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="order-fullname">Họ và tên *</label>
+                <input type="text" id="order-fullname" placeholder="Nguyễn Văn A" required>
+                <span class="field-error" id="err-fullname"></span>
+              </div>
+              <div class="form-group">
+                <label for="order-phone">Số điện thoại *</label>
+                <input type="tel" id="order-phone" placeholder="0987654321" required>
+                <span class="field-error" id="err-phone"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="order-email">Địa chỉ Email *</label>
+              <input type="email" id="order-email" placeholder="example@forme.vn" required>
+              <span class="field-error" id="err-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="order-address">Địa chỉ nhận hàng chi tiết *</label>
+              <input type="text" id="order-address" placeholder="Số nhà, ngõ, đường, phường/xã, quận/huyện, tỉnh/thành..." required>
+              <span class="field-error" id="err-address"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="order-notes">Ghi chú giao hàng (Tùy chọn)</label>
+              <textarea id="order-notes" rows="3" placeholder="Ví dụ: Giao vào giờ hành chính, gọi trước khi đến..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="payment-method-label">Phương thức thanh toán</label>
+              <div class="payment-options">
+                <label class="payment-radio">
+                  <input type="radio" name="payment-method" value="cod" checked>
+                  <span class="radio-custom"></span>
+                  <div class="payment-text">
+                    <strong>Thanh toán khi nhận hàng (COD)</strong>
+                    <small>Kiểm tra hàng trước khi thanh toán cho shipper</small>
+                  </div>
+                </label>
+                <label class="payment-radio">
+                  <input type="radio" name="payment-method" value="banking">
+                  <span class="radio-custom"></span>
+                  <div class="payment-text">
+                    <strong>Chuyển khoản ngân hàng trực tiếp</strong>
+                    <small>Quét mã VietQR chuyển khoản nhanh</small>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-order-btn">
+              <span>XÁC NHẬN ĐẶT HÀNG</span>
+              <i class="fa-solid fa-lock"></i>
+            </button>
+          </form>
+        </div>
+
+        <div class="checkout-right">
+          <h4>TÓM TẮT ĐƠN HÀNG</h4>
+          <div class="checkout-order-items" id="checkout-order-items">
+            <!-- Populated via script.js -->
+          </div>
+          <div class="checkout-bill">
+            <div class="bill-row">
+              <span>Tạm tính</span>
+              <span id="checkout-subtotal">0₫</span>
+            </div>
+            <div class="bill-row">
+              <span>Phí vận chuyển</span>
+              <span id="checkout-shipping">Miễn phí</span>
+            </div>
+            <div class="bill-row total-bill">
+              <span>TỔNG THANH TOÁN</span>
+              <span id="checkout-final-total" class="highlight-total">0₫</span>
+            </div>
+          </div>
+          <div class="checkout-guarantee">
+            <div class="guarantee-item">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>Bảo mật thông tin khách hàng tuyệt đối</span>
+            </div>
+            <div class="guarantee-item">
+              <i class="fa-solid fa-truck-fast"></i>
+              <span>Giao hàng hỏa tốc trong 24-48 giờ</span>
+            </div>
+            <div class="guarantee-item">
+              <i class="fa-solid fa-arrow-rotate-left"></i>
+              <span>Đổi trả thuận tiện trong vòng 14 ngày</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS CONFIRMATION MODAL -->
+  <div class="modal" id="order-success-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="success-backdrop"></div>
+    <div class="modal-dialog modal-success">
+      <div class="success-icon-wrapper">
+        <div class="success-circle">
+          <i class="fa-solid fa-check"></i>
+        </div>
+      </div>
+      <span class="section-tag">THANK YOU</span>
+      <h3 class="success-title">ĐẶT HÀNG THÀNH CÔNG!</h3>
+      <p class="success-desc">
+        Cảm ơn bạn đã lựa chọn FORME. Chúng tôi đã gửi email xác nhận và chi tiết đơn hàng đến hộp thư của bạn.
+      </p>
+
+      <div class="order-receipt-box">
+        <div class="receipt-row">
+          <span>Mã đơn hàng:</span>
+          <strong id="receipt-order-id" class="code">#FORME-88924</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Người nhận:</span>
+          <span id="receipt-name">Nguyễn Văn A</span>
+        </div>
+        <div class="receipt-row">
+          <span>Số điện thoại:</span>
+          <span id="receipt-phone">0987654321</span>
+        </div>
+        <div class="receipt-row">
+          <span>Địa chỉ nhận:</span>
+          <span id="receipt-address">Hà Nội</span>
+        </div>
+        <div class="receipt-row">
+          <span>Tổng số tiền:</span>
+          <strong id="receipt-total" class="receipt-total">0₫</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Phương thức:</span>
+          <span id="receipt-payment">COD</span>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <button class="btn btn-primary" id="success-continue-btn">
+          <span>TIẾP TỤC MUA SẮM</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WISHLIST MODAL -->
+  <div class="modal" id="wishlist-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="wishlist-backdrop"></div>
+    <div class="modal-dialog modal-wishlist">
+      <button class="modal-close" id="wishlist-close" aria-label="Đóng danh sách yêu thích">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="wishlist-header">
+        <span class="section-tag">SAVED ITEMS</span>
+        <h3>DANH SÁCH YÊU THÍCH</h3>
+      </div>
+      <div class="wishlist-items" id="wishlist-items-container">
+        <!-- Rendered via JS -->
+      </div>
+      <div class="wishlist-empty hidden" id="wishlist-empty">
+        <i class="fa-regular fa-heart"></i>
+        <p>Bạn chưa lưu sản phẩm nào vào mục yêu thích.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT MODAL (FORME PRIVATE CLUB) -->
+  <div class="modal" id="account-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="account-backdrop"></div>
+    <div class="modal-dialog modal-account">
+      <button class="modal-close" id="account-close" aria-label="Đóng tài khoản">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="account-header">
+        <span class="section-tag">FORME PRIVATE CLUB</span>
+        <h3>TÀI KHOẢN KHÁCH HÀNG</h3>
+      </div>
+      <div class="account-profile-card">
+        <div class="account-avatar"><i class="fa-regular fa-user"></i></div>
+        <div class="account-meta">
+          <h4 id="account-display-name">Khách hàng FORME</h4>
+          <span class="account-tier">Private Member • Atelier Privileges</span>
+        </div>
+      </div>
+      <div class="account-tabs">
+        <button type="button" class="account-tab-btn active" data-acc-tab="profile">Thông Tin Giao Hàng</button>
+        <button type="button" class="account-tab-btn" data-acc-tab="orders">Lịch Sử Đơn Hàng (<span id="account-orders-count">0</span>)</button>
+      </div>
+      <div class="account-tab-panel active" id="acc-panel-profile">
+        <form id="account-profile-form" class="account-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="acc-fullname">Họ và tên</label>
+              <input type="text" id="acc-fullname" placeholder="Nguyễn Minh Anh">
+            </div>
+            <div class="form-group">
+              <label for="acc-phone">Số điện thoại</label>
+              <input type="tel" id="acc-phone" placeholder="0987654321">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="acc-email">Email</label>
+            <input type="email" id="acc-email" placeholder="client@forme.vn">
+          </div>
+          <div class="form-group">
+            <label for="acc-address">Địa chỉ mặc định</label>
+            <input type="text" id="acc-address" placeholder="88 Đồng Khởi, Quận 1, TP. Hồ Chí Minh">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            <span>LƯU THÔNG TIN HỘI VIÊN</span>
+          </button>
+        </form>
+      </div>
+      <div class="account-tab-panel" id="acc-panel-orders">
+        <div id="account-orders-list" class="account-orders-list">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <!-- Brand Info -->
+        <div class="footer-col brand-col">
+          <a href="#home" class="footer-logo">FORME</a>
+          <p class="footer-tagline">
+            Biểu tượng thời trang tối giản đương đại. Tôn vinh nét đẹp thanh lịch trong từng chuyển động sống thường nhật.
+          </p>
+          <div class="footer-contact-info">
+            <p><i class="fa-solid fa-location-dot"></i> 88 Đồng Khởi, Quận 1, TP. Hồ Chí Minh</p>
+            <p><i class="fa-solid fa-phone"></i> Hotline: (+84) 28 3822 8888</p>
+            <p><i class="fa-solid fa-envelope"></i> Email: concierge@forme.vn</p>
+          </div>
+          <div class="footer-socials">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-heading">BỘ SƯU TẬP</h4>
+          <ul class="footer-links">
+            <li><a href="#products" data-filter="all" class="footer-filter-link">Tất cả sản phẩm</a></li>
+            <li><a href="#products" data-filter="tops" class="footer-filter-link">Áo sơ mi & T-Shirt</a></li>
+            <li><a href="#products" data-filter="pants" class="footer-filter-link">Quần tây may đo</a></li>
+            <li><a href="#products" data-filter="dresses" class="footer-filter-link">Đầm dạ hội & Lụa</a></li>
+            <li><a href="#products" data-filter="outerwear" class="footer-filter-link">Áo khoác & Blazer</a></li>
+            <li><a href="#products" data-filter="accessories" class="footer-filter-link">Phụ kiện da thủ công</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-col">
+          <h4 class="footer-heading">CHĂM SÓC KHÁCH HÀNG</h4>
+          <ul class="footer-links">
+            <li><a href="#about">Về thương hiệu FORME</a></li>
+            <li><a href="#" class="policy-link" data-policy="shipping">Chính sách vận chuyển</a></li>
+            <li><a href="#" class="policy-link" data-policy="returns">Chính sách đổi trả 14 ngày</a></li>
+            <li><a href="#" class="policy-link" data-policy="warranty">Chăm sóc & Bảo quản chất liệu</a></li>
+            <li><a href="#" class="policy-link" data-policy="bespoke">Dịch vụ may đo Bespoke VIP</a></li>
+            <li><a href="#" class="policy-link" data-policy="terms">Điều khoản & Bảo mật</a></li>
+          </ul>
+        </div>
+
+        <!-- Store Hours & Flagship -->
+        <div class="footer-col">
+          <h4 class="footer-heading">ATELIER & BOUTIQUE</h4>
+          <div class="boutique-hours">
+            <p><strong>Flagship Boutique Saigon:</strong><br>Thứ 2 – Chủ Nhật: 09:30 – 21:30</p>
+            <p><strong>Atelier Hanoi Heritage:</strong><br>12 Tràng Tiền, Hoàn Kiếm, Hà Nội<br>Thứ 2 – Chủ Nhật: 10:00 – 21:00</p>
+          </div>
+          <div class="accepted-payments">
+            <span class="pay-tag"><i class="fa-brands fa-cc-visa"></i></span>
+            <span class="pay-tag"><i class="fa-brands fa-cc-mastercard"></i></span>
+            <span class="pay-tag"><i class="fa-brands fa-cc-apple-pay"></i></span>
+            <span class="pay-tag"><i class="fa-solid fa-qrcode"></i> VietQR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 FORME Atelier Co., Ltd. Tất cả quyền được bảo lưu. Được thiết kế với niềm đam mê nghệ thuật may đo.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <span>•</span>
+          <a href="#">Terms of Service</a>
+          <span>•</span>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" class="back-to-top" aria-label="Cuộn lên đầu trang">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Script Execution -->
+  <script src="script.js" defer></script>
+</body>
+</html>
